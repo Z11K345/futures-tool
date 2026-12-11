@@ -155,6 +155,7 @@ rm -rf /tmp/pub && mkdir -p /tmp/pub
 # 跳过 Jekyll 构建, 直接发布静态文件(更快, 也不会被 Jekyll 处理 HTML)
 touch /tmp/pub/.nojekyll
 cp index.html sw.js manifest.json /tmp/pub/ 2>/dev/null || true
+cp -r lib /tmp/pub/ 2>/dev/null || true
 cp icon-192.png icon-512.png icon.svg /tmp/pub/ 2>/dev/null || true
 cp -r data /tmp/pub/
 # 抓取缓存不发布: 前端不加载, 且省去每轮 11MB 传输(它走 Actions cache 传递)

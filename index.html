@@ -3951,7 +3951,11 @@ function renderMovers() {
   else sorted = all.slice().sort((a, b) => Math.abs(parseFloat(b.pct)) - Math.abs(parseFloat(a.pct))).slice(0, 12);
   const tbody = document.querySelector('#movers-table tbody');
   if (!tbody) return;
-  if (moversViewMode === 'chart') { renderMoversChart(sorted); }
+  if (moversViewMode === 'chart') {
+    /* echarts 库缺失(如静态发布遗漏)时自动降级为明细视图, 避免卡片空白 */
+    if (typeof echarts === 'undefined') { moversViewMode = 'table'; setMoversView('table'); }
+    else renderMoversChart(sorted);
+  }
   if (sorted.length === 0) {
     tbody.innerHTML = '<tr><td colspan="4" class="empty-state">暂无数据</td></tr>';
     return;
